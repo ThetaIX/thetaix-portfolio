@@ -10,6 +10,7 @@ import { HeroTheta } from "./hero-theta";
 
 export async function HomePageSections({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "home" });
+  const cv = contactsConfig.cv[locale];
 
   const toolkit = [
     {
@@ -199,8 +200,8 @@ export async function HomePageSections({ locale }: { locale: Locale }) {
             <a href={contactsConfig.github} target="_blank" rel="noreferrer">
               GitHub <span aria-hidden="true">↗</span>
             </a>
-            {contactsConfig.cv ? (
-              <a href={contactsConfig.cv} target="_blank" rel="noreferrer">
+            {cv ? (
+              <a href={cv} target="_blank" rel="noreferrer">
                 {t("contact.cv")} <span aria-hidden="true">↗</span>
               </a>
             ) : null}
